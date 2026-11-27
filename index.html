@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Eduardo Navarro - Senior Fullstack Web Developer based in Madrid, Spain. Scalable web applications, APIs and modern frontends.">
+<title>Eduardo Navarro | Senior Fullstack Web Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #6d3fa6;
+    --purple-light: #9a6fd1;
+    --purple-dark: #3f2263;
+    --redgray: #9c5a60;
+    --redgray-light: #c08a8f;
+    --redgray-dark: #5e3a3e;
+    --bg: #1c1a1f;
+    --bg-alt: #242128;
+    --card: #2c2831;
+    --line: #3d3842;
+    --text: #e9e5ec;
+    --muted: #aaa3b0;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Inter", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(28, 26, 31, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+  }
+
+  .logo {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .logo span {
+    color: var(--purple-light);
+  }
+
+  .nav ul {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+  }
+
+  .nav ul a {
+    font-size: 0.93rem;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+
+  .nav ul a:hover {
+    color: var(--redgray-light);
+  }
+
+  .hero {
+    padding: 100px 0 90px;
+    background:
+      radial-gradient(circle at 85% 20%, rgba(109, 63, 166, 0.35), transparent 45%),
+      radial-gradient(circle at 10% 90%, rgba(156, 90, 96, 0.25), transparent 40%),
+      var(--bg);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 6px 14px;
+    border: 1px solid var(--redgray);
+    color: var(--redgray-light);
+    border-radius: 30px;
+    font-size: 0.82rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+
+  .hero h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 3.4rem;
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--purple-light);
+  }
+
+  .hero p {
+    color: var(--muted);
+    font-size: 1.08rem;
+    margin-bottom: 18px;
+    max-width: 580px;
+  }
+
+  .buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 13px 28px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-main {
+    background: var(--purple);
+    color: #fff;
+  }
+
+  .btn-main:hover {
+    background: var(--purple-light);
+  }
+
+  .btn-line {
+    border: 1px solid var(--redgray);
+    color: var(--redgray-light);
+  }
+
+  .btn-line:hover {
+    background: var(--redgray-dark);
+    color: #fff;
+  }
+
+  .photo {
+    position: relative;
+    justify-self: center;
+    width: 340px;
+    max-width: 100%;
+  }
+
+  .photo::before {
+    content: "";
+    position: absolute;
+    inset: 18px -18px -18px 18px;
+    border: 2px solid var(--redgray);
+    border-radius: 14px;
+  }
+
+  .photo img {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 14px;
+    background: var(--card);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+  }
+
+  section {
+    padding: 90px 0;
+  }
+
+  section.alt {
+    background: var(--bg-alt);
+  }
+
+  .section-head {
+    max-width: 720px;
+    margin-bottom: 50px;
+  }
+
+  .section-head small {
+    display: block;
+    color: var(--redgray-light);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .section-head h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 2.4rem;
+    line-height: 1.25;
+    margin-bottom: 16px;
+  }
+
+  .section-head p {
+    color: var(--muted);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 50px;
+  }
+
+  .about-text p {
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+
+  .about-text strong {
+    color: var(--text);
+  }
+
+  .facts {
+    background: var(--card);
+    border-left: 4px solid var(--purple);
+    border-radius: 10px;
+    padding: 30px;
+    align-self: start;
+  }
+
+  .facts h3 {
+    font-size: 1.1rem;
+    margin-bottom: 18px;
+  }
+
+  .facts ul {
+    list-style: none;
+  }
+
+  .facts li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.93rem;
+  }
+
+  .facts li:last-child {
+    border-bottom: none;
+  }
+
+  .facts li span:first-child {
+    color: var(--muted);
+  }
+
+  .facts li span:last-child {
+    text-align: right;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 32px 28px;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+
+  .card:hover {
+    border-color: var(--purple-light);
+    transform: translateY(-4px);
+  }
+
+  .card .num {
+    display: inline-block;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.6rem;
+    color: var(--redgray-light);
+    margin-bottom: 12px;
+  }
+
+  .card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+  }
+
+  .card p {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+
+  .skill-group {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 30px;
+  }
+
+  .skill-group h3 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+    color: var(--purple-light);
+  }
+
+  .skill-group p {
+    color: var(--muted);
+    font-size: 0.93rem;
+    margin-bottom: 18px;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chips span {
+    padding: 5px 13px;
+    font-size: 0.83rem;
+    border-radius: 20px;
+    background: rgba(109, 63, 166, 0.18);
+    border: 1px solid rgba(154, 111, 209, 0.35);
+  }
+
+  .skill-group:nth-child(even) h3 {
+    color: var(--redgray-light);
+  }
+
+  .skill-group:nth-child(even) .chips span {
+    background: rgba(156, 90, 96, 0.18);
+    border-color: rgba(192, 138, 143, 0.35);
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 34px;
+  }
+
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: linear-gradient(var(--purple), var(--redgray));
+  }
+
+  .item {
+    position: relative;
+    margin-bottom: 44px;
+  }
+
+  .item:last-child {
+    margin-bottom: 0;
+  }
+
+  .item::before {
+    content: "";
+    position: absolute;
+    left: -32px;
+    top: 7px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg-alt);
+    border: 3px solid var(--purple-light);
+  }
+
+  .item h3 {
+    font-size: 1.2rem;
+  }
+
+  .item .role {
+    color: var(--redgray-light);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+  }
+
+  .item p {
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .item ul {
+    color: var(--muted);
+    padding-left: 20px;
+  }
+
+  .item li {
+    margin-bottom: 6px;
+  }
+
+  .process {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    counter-reset: step;
+  }
+
+  .step {
+    padding: 28px 24px;
+    border-top: 3px solid var(--redgray);
+    background: var(--card);
+    border-radius: 0 0 10px 10px;
+  }
+
+  .step:nth-child(odd) {
+    border-top-color: var(--purple);
+  }
+
+  .step h3 {
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+  }
+
+  .step h3::before {
+    counter-increment: step;
+    content: "0" counter(step) ". ";
+    color: var(--muted);
+  }
+
+  .step p {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .quote {
+    margin-top: 60px;
+    padding: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--purple-dark), var(--redgray-dark));
+    text-align: center;
+  }
+
+  .quote p {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.5rem;
+    line-height: 1.5;
+    max-width: 800px;
+    margin: 0 auto 12px;
+  }
+
+  .quote span {
+    color: #d9cfe0;
+    font-size: 0.9rem;
+  }
+
+  .faq {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  details {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px 24px;
+  }
+
+  details[open] {
+    border-color: var(--purple);
+  }
+
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+    position: relative;
+    padding-right: 30px;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: "+";
+    position: absolute;
+    right: 0;
+    top: -2px;
+    font-size: 1.3rem;
+    color: var(--redgray-light);
+  }
+
+  details[open] summary::after {
+    content: "\2212";
+  }
+
+  details p {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 40px;
+    align-items: stretch;
+  }
+
+  .contact-info {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 36px;
+  }
+
+  .contact-info > p {
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+
+  .line {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+
+  .icon {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: rgba(109, 63, 166, 0.25);
+    color: var(--purple-light);
+  }
+
+  .line:nth-of-type(even) .icon {
+    background: rgba(156, 90, 96, 0.25);
+    color: var(--redgray-light);
+  }
+
+  .line small {
+    display: block;
+    color: var(--muted);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .line a:hover {
+    color: var(--purple-light);
+  }
+
+  .map {
+    position: relative;
+    display: block;
+    min-height: 420px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid var(--purple);
+  }
+
+  .map iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    filter: grayscale(35%) contrast(1.05);
+  }
+
+  .map-link {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+
+  .map-label {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    z-index: 3;
+    pointer-events: none;
+    background: var(--redgray);
+    color: #fff;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 6px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+
+  .map:hover .map-label {
+    background: var(--purple);
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 30px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+
+  footer span {
+    color: var(--redgray-light);
+  }
+
+  @media (max-width: 960px) {
+    .hero-grid,
+    .about-grid,
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .photo {
+      order: -1;
+      width: 280px;
+    }
+
+    .cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .process {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+      font-size: 2.7rem;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .nav ul {
+      display: none;
+    }
+
+    .hero {
+      padding: 60px 0;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+    }
+
+    section {
+      padding: 64px 0;
+    }
+
+    .section-head h2 {
+      font-size: 1.9rem;
+    }
+
+    .cards,
+    .skills,
+    .process,
+    .faq {
+      grid-template-columns: 1fr;
+    }
+
+    .quote {
+      padding: 28px 20px;
+    }
+
+    .quote p {
+      font-size: 1.2rem;
+    }
+
+    .contact-info {
+      padding: 26px;
+    }
+
+    .map {
+      min-height: 320px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#home" class="logo">Eduardo<span>.</span>Navarro</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <span class="tag">Senior Fullstack Web Developer</span>
+        <h1>Hi, I'm Eduardo Navarro. I build <em>web products</em> that scale.</h1>
+        <p>I am a senior fullstack developer based in Madrid, Spain. I design and build complete web applications, from the database schema and the API layer all the way to a fast, accessible and polished user interface.</p>
+        <p>Companies and founders work with me when they need someone who understands the whole picture: clean architecture, reliable deployments, sensible performance budgets and code that the next developer will actually enjoy reading.</p>
+        <div class="buttons">
+          <a href="#contact" class="btn btn-main">Get in touch</a>
+          <a href="#experience" class="btn btn-line">See my experience</a>
+        </div>
+      </div>
+      <div class="photo">
+        <img src="profile.png" alt="Portrait of Eduardo Navarro">
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <small>About me</small>
+        <h2>A developer who cares about the product, not just the ticket</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>I started writing code because I was curious about how websites worked behind the scenes. That curiosity turned into a career, and today I work across the entire web stack as a <strong>senior fullstack web developer</strong>. I am comfortable owning a feature end to end, from the first conversation with stakeholders to monitoring it in production.</p>
+          <p>On the frontend I focus on component-driven interfaces, predictable state management and pixel-accurate implementation of designs. I treat accessibility and performance as requirements, not as nice extras. On the backend I build well-structured REST and GraphQL APIs, design relational and document databases, and integrate third-party services such as payment providers, authentication platforms and messaging systems.</p>
+          <p>Over the years I have learned that good software is mostly about good decisions. Choosing the simplest solution that solves the real problem, writing tests where they matter most, documenting the tricky parts and communicating clearly with the team. <strong>I prefer boring, reliable technology in production and clever ideas in the product itself.</strong></p>
+          <p>I also enjoy mentoring. Reviewing pull requests, pairing with junior developers and helping teams establish coding standards is a part of the job I find very rewarding. A strong team will always outperform a single strong developer.</p>
+        </div>
+        <aside class="facts">
+          <h3>Quick facts</h3>
+          <ul>
+            <li><span>Name</span><span>Eduardo Navarro</span></li>
+            <li><span>Role</span><span>Senior Fullstack Developer</span></li>
+            <li><span>Location</span><span>Madrid, Spain</span></li>
+            <li><span>Address</span><span>C. de Ercilla 12, 28005</span></li>
+            <li><span>Phone</span><span><a href="tel:+19208526223">+1 9208526223</a></span></li>
+            <li><span>Work mode</span><span>Remote, hybrid, on-site</span></li>
+            <li><span>Languages</span><span>Spanish, English</span></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="services">
+    <div class="container">
+      <div class="section-head">
+        <small>What I do</small>
+        <h2>Services built around real business needs</h2>
+        <p>Whether you are launching a new product, rescuing a legacy codebase or scaling an existing platform, I can step in at the stage where you need the most help.</p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <span class="num">01</span>
+          <h3>Web Application Development</h3>
+          <p>Complete fullstack applications built with modern frameworks. Dashboards, SaaS platforms, internal tools, customer portals and marketplaces, designed to be maintainable from day one.</p>
+        </div>
+        <div class="card">
+          <span class="num">02</span>
+          <h3>API and Backend Engineering</h3>
+          <p>Secure, documented and versioned APIs. Authentication and authorization, background jobs, caching strategies, webhooks and integrations with the external services your business depends on.</p>
+        </div>
+        <div class="card">
+          <span class="num">03</span>
+          <h3>Frontend Architecture</h3>
+          <p>Fast and accessible interfaces with reusable component libraries, consistent design systems, server-side rendering where it helps and a smooth experience on every screen size.</p>
+        </div>
+        <div class="card">
+          <span class="num">04</span>
+          <h3>Performance Optimization</h3>
+          <p>Profiling slow pages and slow queries, reducing bundle sizes, improving Core Web Vitals and tuning databases so your product feels quick and your infrastructure bill stays reasonable.</p>
+        </div>
+        <div class="card">
+          <span class="num">05</span>
+          <h3>Legacy Modernization</h3>
+          <p>Gradual, low-risk migration of older applications to modern stacks. Adding tests, untangling dependencies and refactoring step by step without stopping the business.</p>
+        </div>
+        <div class="card">
+          <span class="num">06</span>
+          <h3>Technical Leadership</h3>
+          <p>Code reviews, architecture decisions, CI/CD pipelines, onboarding documentation and mentoring. I help teams ship with confidence and keep quality high as they grow.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="section-head">
+        <small>Skills and tools</small>
+        <h2>The technology I use every day</h2>
+        <p>I pick tools based on the problem, the team and the long-term cost of ownership. These are the technologies I know deeply and use to deliver production-grade work.</p>
+      </div>
+      <div class="skills">
+        <div class="skill-group">
+          <h3>Frontend</h3>
+          <p>Modern, responsive and accessible user interfaces with a strong focus on usability and speed.</p>
+          <div class="chips">
+            <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>Vue.js</span><span>Nuxt</span><span>Tailwind CSS</span><span>Sass</span><span>Redux</span><span>Vite</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Backend</h3>
+          <p>Robust server-side logic, clean APIs and integrations that stay stable under real traffic.</p>
+          <div class="chips">
+            <span>Node.js</span><span>Express</span><span>NestJS</span><span>PHP</span><span>Laravel</span><span>Python</span><span>Django</span><span>REST</span><span>GraphQL</span><span>WebSockets</span><span>OAuth 2.0</span><span>JWT</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Databases</h3>
+          <p>Data models designed for correctness first, then tuned for performance as the product grows.</p>
+          <div class="chips">
+            <span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span><span>Redis</span><span>Prisma</span><span>TypeORM</span><span>Elasticsearch</span><span>SQL optimization</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>DevOps and Quality</h3>
+          <p>Automated pipelines, reproducible environments and tests that catch problems before users do.</p>
+          <div class="chips">
+            <span>Docker</span><span>AWS</span><span>Linux</span><span>Nginx</span><span>GitHub Actions</span><span>GitLab CI</span><span>Jest</span><span>Cypress</span><span>Playwright</span><span>Git</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="experience">
+    <div class="container">
+      <div class="section-head">
+        <small>Experience</small>
+        <h2>The kind of work I have delivered</h2>
+        <p>My career has taken me through product companies, agencies and freelance collaborations. Each environment taught me something different about building software that lasts.</p>
+      </div>
+      <div class="timeline">
+        <div class="item">
+          <h3>Senior Fullstack Web Developer</h3>
+          <div class="role">Product engineering &middot; SaaS platforms</div>
+          <p>Leading the development of customer-facing web applications used daily by businesses. Responsible for architecture, feature delivery and the overall health of the codebase.</p>
+          <ul>
+            <li>Designed and implemented modular backend services with clear API contracts between teams.</li>
+            <li>Built a shared component library that made the interface consistent and sped up new feature work.</li>
+            <li>Introduced automated testing and continuous deployment, making releases routine instead of stressful.</li>
+            <li>Mentored developers through code reviews, pair programming and internal technical sessions.</li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>Fullstack Developer</h3>
+          <div class="role">Digital agency &middot; Client projects</div>
+          <p>Delivered websites and web applications for clients in e-commerce, education, hospitality and professional services, often working directly with designers and project managers.</p>
+          <ul>
+            <li>Developed online stores with secure checkout flows and payment gateway integrations.</li>
+            <li>Built custom content management solutions that let non-technical teams update their sites easily.</li>
+            <li>Improved page load times and search visibility through technical SEO and front-end optimization.</li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>Web Developer</h3>
+          <div class="role">Early career &middot; Frontend and backend foundations</div>
+          <p>Built a solid foundation in web standards, relational databases and server-side programming while working on real production projects and learning from experienced engineers.</p>
+          <ul>
+            <li>Implemented responsive layouts from design mockups with close attention to detail.</li>
+            <li>Wrote backend endpoints, database queries and admin panels for internal business tools.</li>
+            <li>Learned the value of version control, documentation and clear communication inside a team.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="container">
+      <div class="section-head">
+        <small>How I work</small>
+        <h2>A clear process from idea to production</h2>
+        <p>Every project is different, but a predictable way of working keeps everyone aligned and removes surprises along the way.</p>
+      </div>
+      <div class="process">
+        <div class="step">
+          <h3>Discover</h3>
+          <p>I start by understanding your goals, your users and your constraints. We define what success looks like and agree on the scope before any code is written.</p>
+        </div>
+        <div class="step">
+          <h3>Plan</h3>
+          <p>I propose an architecture, a technology stack and a roadmap with milestones, so you always know what is being built and why.</p>
+        </div>
+        <div class="step">
+          <h3>Build</h3>
+          <p>Development happens in short iterations with regular demos. You see progress early, give feedback often and never wait months for a big reveal.</p>
+        </div>
+        <div class="step">
+          <h3>Launch and Support</h3>
+          <p>I handle deployment, monitoring and documentation, and I stay available after launch to fix issues, improve performance and add new features.</p>
+        </div>
+      </div>
+      <div class="quote">
+        <p>"Good code solves today's problem. Great code makes tomorrow's changes easy."</p>
+        <span>My guiding principle as a developer</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <small>FAQ</small>
+        <h2>Questions people usually ask me</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Do you work remotely or only in Madrid?</summary>
+          <p>Both. I am based in Madrid and happy to meet in person, but most of my collaborations run remotely with teams across Europe and beyond. I adapt to your time zone for meetings and keep communication clear and regular.</p>
+        </details>
+        <details>
+          <summary>Can you join an existing development team?</summary>
+          <p>Yes. I can integrate into your current workflow, tools and rituals, whether that means sprints, Kanban or something in between. I get up to speed quickly by reading the code, asking the right questions and shipping small improvements early.</p>
+        </details>
+        <details>
+          <summary>Do you take on projects from scratch?</summary>
+          <p>Absolutely. I enjoy turning an idea into a working product. I can help define the minimum viable version, choose a sensible stack and build a foundation that will not need to be thrown away later.</p>
+        </details>
+        <details>
+          <summary>What happens after the project is launched?</summary>
+          <p>Launch is the beginning, not the end. I offer ongoing maintenance, performance monitoring, security updates and continued feature development, so your product keeps improving over time.</p>
+        </details>
+        <details>
+          <summary>How do you make sure the code is maintainable?</summary>
+          <p>I follow consistent conventions, write automated tests for critical logic, keep functions small and focused, and document important decisions. Any competent developer should be able to pick up the project after me.</p>
+        </details>
+        <details>
+          <summary>How can we start working together?</summary>
+          <p>Just give me a call or drop by using the details below. We will have a short conversation about your project, and I will follow up with a clear proposal, timeline and next steps.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-head">
+        <small>Contact</small>
+        <h2>Let's build something great together</h2>
+        <p>Have a project in mind, a team that needs an experienced developer, or simply a technical question? I would be glad to hear from you.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p>I usually respond within one business day. Feel free to call me or find my location on the map.</p>
+          <div class="line">
+            <div class="icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <div>
+              <small>Name</small>
+              Eduardo Navarro
+            </div>
+          </div>
+          <div class="line">
+            <div class="icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+            </div>
+            <div>
+              <small>Phone</small>
+              <a href="tel:+19208526223">+1 9208526223</a>
+            </div>
+          </div>
+          <div class="line">
+            <div class="icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <small>Address</small>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=C.+de+Ercilla+12,+28005+Madrid,+Spain" target="_blank" rel="noopener">C. de Ercilla 12, 28005 Madrid, Spain</a>
+            </div>
+          </div>
+          <div class="line">
+            <div class="icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <div>
+              <small>Availability</small>
+              Remote worldwide, on-site in Madrid
+            </div>
+          </div>
+        </div>
+        <div class="map">
+          <iframe src="https://maps.google.com/maps?q=C.%20de%20Ercilla%2012%2C%2028005%20Madrid%2C%20Spain&amp;z=16&amp;output=embed" loading="lazy" title="Map showing C. de Ercilla 12, Madrid" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=C.+de+Ercilla+12,+28005+Madrid,+Spain" target="_blank" rel="noopener" aria-label="Open C. de Ercilla 12, Madrid in Google Maps"></a>
+          <span class="map-label">Open in Google Maps &rarr;</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    &copy; 2026 Eduardo Navarro &middot; Senior Fullstack Web Developer &middot; <span>Madrid, Spain</span>
+  </div>
+</footer>
+
+</body>
+</html>
